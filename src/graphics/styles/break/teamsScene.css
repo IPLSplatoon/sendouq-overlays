@@ -105,7 +105,6 @@ teams-scene > .info-wrapper > .next-wrapper {
     display: flex;
     justify-content: center;
     align-items: center;
-    color: var(--color-text-accent);
     border-radius: 0;
     font-size: 36px;
     padding: 0 20px;
@@ -115,6 +114,7 @@ teams-scene > .info-wrapper > .next-wrapper {
 
 teams-scene > .info-wrapper > .next-wrapper > .next {
     font-weight: 700;
+    color: var(--color-text-accent);
 }
 
 teams-scene > .info-wrapper > .next-wrapper > img {

@@ -1,50 +1,22 @@
-import { gsap } from 'gsap';
-import { TextPlugin } from 'gsap/TextPlugin';
-gsap.registerPlugin(TextPlugin);
+import { tournamentData } from '../helpers/replicants';
 
 export function initLinks(){
     const e = {
-        title: document.getElementById("links-title") as HTMLDivElement,
-        subtitle: document.getElementById("links-subtitle") as HTMLDivElement,
+        bracketTitle: document.getElementById("bracket-title") as FittedText,
+        bracketSubtitle: document.getElementById("bracket-subtitle") as FittedText,
     }
 
-    const tl: gsap.core.Timeline = gsap.timeline({
-        repeat: -1, 
+    NodeCG.waitForReplicants(tournamentData).then(() => {
+        tournamentData.on('change', (newValue) => {
+            const url = newValue!.meta.url;
+            if (url == null) {
+                e.bracketSubtitle.text = '';
+            } else {
+                e.bracketSubtitle.text = url
+                    .replaceAll('https://', '')
+                    .replaceAll('http://', '')
+                    .replaceAll('/brackets', '');
+            }
+        });
     });
-
-    tl.set(e.title, {
-        text: "sendou.ink",
-    })
-    .set(e.subtitle, {
-        text: "@sendou.ink",
-    })    
-    .fromTo([e.title, e.subtitle], {
-        opacity: 0
-    }, {
-        opacity: 1,
-        duration: .5,
-        ease: "power2.out"
-    })
-    .to([e.title, e.subtitle], {
-        opacity: 0,
-        duration: .5,
-        ease: "power2.in"  
-    }, "+=7")
-
-    .set(e.title, {
-        text: "iplabs.ink"
-    })  
-    .set(e.subtitle, {
-        text: "@iplabs.ink",
-    })
-    .to([e.title, e.subtitle], {
-        opacity: 1,
-        duration: .5,
-        ease: "power2.out"
-    })
-    .to([e.title, e.subtitle], {
-        opacity: 0,
-        duration: .5,
-        ease: "power2.in"  
-    }, "+=7")
 }

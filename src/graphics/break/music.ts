@@ -44,11 +44,11 @@ export function initMusic() {
 function showMusic(element: HTMLElement) {
     const tl = gsap.timeline();
     tl.to(element, {
-        width: 450,
+        width: 500,
         marginLeft: 10,
         marginRight: 10,
         duration: .75,
-        ease: "power2.inOut",   
+        ease: "power2.inOut",
     })
     .to(element, {
         y: 0,
@@ -80,8 +80,7 @@ function setMusic(e, artist: string, title: string){
         duration: .5,
         ease: "power2.in",
         onComplete: function() {
-            e.title.text = title;
-            e.subtitle.text = artist;
+            e.subtitle.text = `${title} by ${artist}`;
         }
     })
     .to([e.title, e.subtitle], {

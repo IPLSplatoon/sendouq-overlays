@@ -2,7 +2,7 @@ bottom-bar {
     position: absolute;
     bottom: 0;
     left: 0;
-    height: 80px;
+    height: 50px;
     width: 1920px;
     background: var(--color-bg-high);
     display: flex;
@@ -12,35 +12,31 @@ bottom-bar {
 
 bottom-bar > .card {
     background: var(--color-bg-higher);
-    width: 450px;
-    height: 66px;
+    height: 38px;
+    width: 500px;
     border-radius: var(--corner);
-    color: var(--color-text-accent);
     display: flex;
     align-items: center;
+    justify-content: center;
     margin: 0 10px;
     overflow: hidden;
+    font-size: 24px;
 }
 
-bottom-bar > .card > .icon {
-    height: 48px;
-    margin: 0 25px;
+bottom-bar > .card .icon {
+    height: 60%;
 }
 
-bottom-bar > .card > .text-wrapper {
-    display: flex;
-    flex-direction: column;
-}
-
-bottom-bar > .card > .text-wrapper > .title {
-    font-size: 32px;
-    font-weight: 600;
-    line-height: 1em;
-    margin-bottom: .1em;
-}
-
-bottom-bar > .card > .text-wrapper > .subtitle {
-    font-size: 18px;
+bottom-bar > .card > .title {
     font-weight: 500;
     line-height: 1em;
+    margin: 0 .33em 0 .5em;
+    color: var(--color-text-accent);
+    white-space: nowrap;
+}
+
+bottom-bar > .card > .subtitle {
+    font-weight: 500;
+    line-height: 1em;
+    margin-right: .5em;
 }
