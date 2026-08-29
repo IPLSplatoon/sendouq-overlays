@@ -3,9 +3,8 @@ top-bar {
     top: 0;
     width: calc(1920px - 44px);
     height: calc(80px - 1.5px);
-    border-bottom: 1.5px solid #ffffff1a;
-    background: transparent;
-    backdrop-filter: brightness(.75);
+    border-bottom: 1.5px solid var(--color-border);
+    background: var(--color-bg-nav);
     padding: 0 22px;
     display: flex;
     align-items: center;
@@ -17,6 +16,10 @@ top-bar > .left {
     display: flex;
     align-items: center;
     position: relative;
+}
+
+top-bar .site-logo {
+    font-size: 1.33em;
 }
 
 top-bar > .left .dynamic-wrapper {
@@ -39,13 +42,78 @@ top-bar > .left >  img.text {
 }
 
 top-bar > .left .divider {
-    font-size: 32px;
-    font-weight: 700;
+    color: var(--color-text-high);
+    font-size: 24px;
+    font-weight: 600;
     margin: 0 20px;
     transform: translateY(-.06em);
+    opacity: .5;
 }
 
 top-bar > .right {
+    height: 100%;
     display: flex;
     align-items: center;
+}
+
+top-bar > .right > img {
+    height: 80%;
+    margin-left: 1.5em;
+}
+
+top-bar > .right > .settings-icon {
+    margin-left: 1.25em;
+}
+
+top-bar > .right svg {
+    height: 40%;
+    color: var(--color-text-high);
+}
+
+top-bar > .right > .notification-dot-wrapper {
+    position: relative;
+    font-size: 1.5em;
+}
+
+top-bar > .right .notification-dot {
+    position: absolute;
+    top: -0.125em;
+    right: -0.125em;
+    width: 0.5em;
+    height: 0.5em;
+    pointer-events: none;
+}
+
+top-bar > .right .notification-dot > .dot {
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    background-color: var(--color-text-accent);
+    border-radius: 100%;
+    outline: 0.125em solid var(--color-bg);
+}
+
+top-bar > .right .notification-dot > .pulse {
+    display: block;
+    width: calc(100% + 1.25em);
+    height: calc(100% + 1.25em);
+    position: absolute;
+    top: -0.625em;
+    left: -0.625em;
+    border-radius: 100%;
+    background-color: var(--color-text-accent);
+    animation: pulse 2s infinite;
+    opacity: 0;
+}
+
+@keyframes pulse {
+    from {
+        transform: scale(0);
+        opacity: 1;
+    }
+    70% {
+        transform: scale(1);
+        opacity: 0;
+    }
 }

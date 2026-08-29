@@ -16,7 +16,7 @@ export function initLinks(){
         text: "sendou.ink",
     })
     .set(e.subtitle, {
-        text: "@sendouink",
+        text: "@sendou.ink",
     })    
     .fromTo([e.title, e.subtitle], {
         opacity: 0
@@ -35,7 +35,7 @@ export function initLinks(){
         text: "iplabs.ink"
     })  
     .set(e.subtitle, {
-        text: "@IPLSplatoon",
+        text: "@iplabs.ink",
     })
     .to([e.title, e.subtitle], {
         opacity: 1,

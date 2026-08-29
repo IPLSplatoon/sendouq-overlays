@@ -4,18 +4,18 @@ bottom-bar {
     left: 0;
     height: 80px;
     width: 1920px;
-    background: var(--container-blue);
+    background: var(--color-bg-high);
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
 bottom-bar > .card {
-    background: #ffc6de52;
+    background: var(--color-bg-higher);
     width: 450px;
     height: 66px;
     border-radius: var(--corner);
-    color: #FFC6DE;
+    color: var(--color-text-accent);
     display: flex;
     align-items: center;
     margin: 0 10px;

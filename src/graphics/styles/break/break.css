@@ -1,8 +1,8 @@
 nodecg-graphic {
-    background: var(--bg);
+    background: var(--color-bg);
 }
 
-.scene{
+.scene {
     position: absolute;
     top: 80px;
     left: 0;
@@ -21,6 +21,6 @@ nodecg-graphic {
     left: 0;
     width: 1920px;
     height: 2.5px;
-    background: #ffc6de;
+    background: var(--color-text-accent);
     opacity: 0;
 }

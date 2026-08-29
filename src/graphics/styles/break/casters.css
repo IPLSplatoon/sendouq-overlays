@@ -8,7 +8,7 @@
 }
 
 .caster-wrapper {
-    background-color: #221B48;
+    background-color: var(--color-bg-high);
     width: var(--caster-width);
     margin: 16px;
     aspect-ratio: 16 / 9;
@@ -33,13 +33,13 @@
     right: -10px;
     z-index: 2;
     text-align: right;
-    background-color: #352B62;
+    background-color: var(--color-bg-higher);
     border-radius: 12px;
     padding: 4px 12px 8px;
 }
 
 .caster-pronouns {
-    color: #FFC6DE
+    color: var(--color-text-accent)
 }
 
 .caster-name {

@@ -49,7 +49,7 @@ main-scene > .stretch-wrapper > .next-wrapper > *:nth-child(2) {
     border-radius: 0 var(--corner) var(--corner) 0;
 }
 
-main-scene > .stretch-wrapper > .next-wrapper > .next{
+main-scene > .stretch-wrapper > .next-wrapper > .next {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -61,17 +61,16 @@ main-scene > .stretch-wrapper > .next-wrapper > .match {
     padding: 20px;
     display: flex;
     flex-direction: column;
-    justify-content: start;
     justify-content: center;
 }
 
-main-scene > .stretch-wrapper > .next-wrapper > .match > .name{
-    color: var(--blue);
+main-scene > .stretch-wrapper > .next-wrapper > .match > .name {
+    color: var(--color-text-accent);
     font-weight: 500;
     line-height: 1.1em;
 }
 
-main-scene > .stretch-wrapper > .next-wrapper > .match > .teams{
+main-scene > .stretch-wrapper > .next-wrapper > .match > .teams {
     font-weight: 700;
     line-height: 1.1em;
 }

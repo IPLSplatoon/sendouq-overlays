@@ -31,11 +31,11 @@ function updateCastersHTML(casters: Casters, element: HTMLElement) {
     castersArr.forEach(caster => {
         let casterSub: string = "";
         if (caster.twitter.length > 0 && caster.pronouns.length > 0) {
-            casterSub = `${caster.twitter} - <span class='pink'>${caster.pronouns}</span>`;  
+            casterSub = `${caster.twitter} - <span class='caster-pronouns'>${caster.pronouns}</span>`;
         } else if (caster.twitter.length > 0) {
             casterSub = `${caster.twitter}`;
         } else if (caster.pronouns.length > 0) {
-            casterSub = `<span class='pink'>${caster.pronouns}</span>`;
+            casterSub = `<span class='caster-pronouns'>${caster.pronouns}</span>`;
         }
 
         element.innerHTML += `<div class="caster-wrapper container">

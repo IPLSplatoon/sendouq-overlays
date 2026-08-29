@@ -7,14 +7,30 @@ const topBarTL = gsap.timeline();
 export function initTopBar(){
     const e = {
         topBar: document.querySelector("top-bar") as HTMLElement,
-        dynamic: document.querySelector("top-bar").querySelectorAll(".dynamic") as NodeListOf<HTMLElement>,
+        dynamic: document.querySelector("top-bar")!.querySelectorAll(".dynamic") as NodeListOf<HTMLElement>,
         stage: document.getElementById("top-bar-stage") as HTMLElement, 
         game: document.getElementById("top-bar-game") as HTMLElement,
         bracketDynamic: document.querySelectorAll('top-bar .bracket-dynamic') as NodeListOf<HTMLElement>,
         bracketName: document.getElementById('top-bar-bracket-name') as HTMLElement,
         bracketStageName: document.getElementById('top-bar-bracket-stage-name') as HTMLElement,
-        bracketStageNameDivider: document.getElementById('top-bar-bracket-stage-name-divider') as HTMLElement
+        bracketStageNameDivider: document.getElementById('top-bar-bracket-stage-name-divider') as HTMLElement,
+        notificationDot: document.getElementById('top-bar-notification-dot') as HTMLElement,
     }
+
+    const rerollNotificationDot = () => {
+        if (Math.random() > 0.9) {
+            e.notificationDot.style.visibility = 'visible';
+        } else {
+            e.notificationDot.style.visibility = 'hidden';
+        }
+    };
+
+    rerollNotificationDot();
+    window.addEventListener('obsSourceActiveChanged', (event) => {
+        if (event.detail.active) {
+            rerollNotificationDot();
+        }
+    });
 
     bracketData.on('change', newValue => {
         if (newValue != null) {
@@ -104,7 +120,7 @@ function textIn(elements: NodeListOf<HTMLElement>) {
     topBarTL.to(elements, {
         duration: .65,
         x: 0,
-        opacity: 1,
+        opacity: (_, el: HTMLElement) => el.classList.contains('divider') ? 0.5 : 1,
         stagger: {
             each: .115,
             from: "start"

@@ -76,11 +76,24 @@ stage-scene > .stages-wrapper > .stage {
     overflow: hidden;
     background-size: auto 610px;
     background-position: 50%;
-    background-image: linear-gradient(180deg, #1310354d 0%, #1310354d 53.72%, #131035 100%), var(--background);
+    background-image:
+        linear-gradient(
+            180deg,
+            color-mix(in oklch, var(--color-accent-low), transparent 90%) 53.72%,
+            var(--color-accent-low) 100%
+        ),
+        var(--background);
 }
 
 stage-scene > .stages-wrapper > .stage.finished {
-    background-image: linear-gradient(180deg, #131035cc 0%, #131035cc 53.72%, #131035 100%), var(--background);
+    background-image:
+        linear-gradient(
+            180deg,
+            color-mix(in oklch, var(--color-accent-low), transparent 25%) 0%,
+            color-mix(in oklch, var(--color-accent-low), transparent 25%) 53.72%,
+            var(--color-accent-low) 100%
+        ),
+        var(--background);
 }
 
 stage-scene > .stages-wrapper > .stage > .info-wrapper {

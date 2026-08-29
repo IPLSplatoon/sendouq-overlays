@@ -12,7 +12,8 @@
         "types": [
             "webpack-env",
             "jest",
-            "@nodecg/types/augment-window"
+            "@nodecg/types/augment-window",
+            "@types/obs-studio/index"
         ],
         "esModuleInterop": true,
         "experimentalDecorators": true,

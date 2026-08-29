@@ -52,7 +52,7 @@ export function initStages(){
     });
 }
 
-function setStages (element: HTMLElement, stages: ActiveRound["games"], teamAName: string, teamBName: string) {
+function setStages(element: HTMLElement, stages: ActiveRound["games"], teamAName: string, teamBName: string) {
     const tl = gsap.timeline();
 
     tl.to(element, {

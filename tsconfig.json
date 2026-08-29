@@ -2,7 +2,8 @@
     "compilerOptions": {
         "types": [
             "vite/client",
-            "@nodecg/types/augment-window"
+            "@nodecg/types/augment-window",
+            "@types/obs-studio/index"
         ],
         "paths": {
             "schemas": [

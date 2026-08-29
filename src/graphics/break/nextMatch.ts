@@ -103,7 +103,7 @@ function getStageElem(stage: string, mode: string): string {
 
     return `
     <div class="stage" style="
-        background-image: linear-gradient(0deg, rgba(34, 28, 74, 0.70) 0%, rgba(34, 28, 74, 0.70) 100%), url(${stageImage});
+        background: var(--color-bg-higher) url(${stageImage});
     ">
         <img class="mode" src="${modeAsset}">
     </div> 

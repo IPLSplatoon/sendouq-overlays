@@ -8,7 +8,7 @@ main-scoreboard {
 }
 
 main-scoreboard > .score-container {
-    background: var(--bg);
+    background: var(--color-bg);
     border-radius: var(--corner);
     display: flex;
     flex-direction: column;
@@ -17,7 +17,7 @@ main-scoreboard > .score-container {
     overflow: hidden;
 }
 
-main-scoreboard > .score-container > .player-wrapper{
+main-scoreboard > .score-container > .player-wrapper {
     display: flex;
     align-items: center;
     --color: #00000000;
@@ -29,7 +29,7 @@ main-scoreboard > .score-container > .player-wrapper{
 main-scoreboard > .score-container > .player-wrapper > .name-wrapper {
     padding-left: 14px;
     width: calc(330px - 14px);
-    background: linear-gradient(90deg, var(--container-blue) calc(100% - 50px), var(--color) 125%);
+    background: linear-gradient(90deg, var(--color-bg-high) calc(100% - 50px), var(--color) 105%);
     border-radius: var(--corner);
     height: 100%;
     display: flex;
@@ -47,7 +47,7 @@ main-scoreboard > .score-container > .player-wrapper > .score {
 }   
 
 main-scoreboard > .info-container {
-    background: var(--bg);
+    background: var(--color-bg);
     border-radius: var(--corner);
     display: flex;
     align-items: stretch;
@@ -64,7 +64,7 @@ main-scoreboard > .info-container > .logo {
 main-scoreboard > .info-container > .text-wrapper {
     font-size: 18px;
     line-height: 1.2em;
-    background: var(--container-blue);
+    background: var(--color-bg-high);
     border-radius: var(--corner);
     width: calc(323px - 30px);
     padding: 0 15px;

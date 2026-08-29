@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Kosugi+Maru&family=Lexend:wght@100;200;300;400;500;600;700;800;900&display=swap');
 
-body{
+body {
     padding: 0;
     margin: 0;
     width: 1920px;
@@ -9,14 +9,38 @@ body{
     font-family: 'Lexend', 'Kosugi Maru', sans-serif;
     font-weight: 500;
 
-    --container-blue: #a98aff1a;
-    --container-pink: #ffc6de36;
-    --white: #E1DEDE;
-    --blue: #ACACD2;
-    --bg: #02011E;
+    --_acc-c-0: .0801741;
+    --_acc-c-2: .0816;
+    --_acc-h: 253;
+    --_base-h: 268;
+    --_base-c-0: 0;
+    --_base-c-3: .07;
+    --_base-c-5: .068;
+    --_base-c-6: .0645;
+    --_base-c-7: .0335;
+
+    --color-base-0: oklch(100% var(--_base-c-0) var(--_base-h));
+    --color-base-3: oklch(64% var(--_base-c-3) var(--_base-h));
+    --color-base-5: oklch(32% var(--_base-c-5) var(--_base-h));
+    --color-base-6: oklch(25% var(--_base-c-6) var(--_base-h));
+    --color-base-7: oklch(17% var(--_base-c-7) var(--_base-h));
+
+    --color-accent-high: oklch(83% var(--_acc-c-2) var(--_acc-h));
+    --color-accent-low: oklch(26% var(--_acc-c-0) var(--_acc-h));
+
+    --color-bg: var(--color-base-7);
+    --color-bg-high: var(--color-base-6);
+    --color-bg-higher: var(--color-base-5);
+    --color-text: var(--color-base-0);
+    --color-text-high: var(--color-base-3);
+    --color-text-accent: var(--color-accent-high);
+    --color-text-inverse: var(--color-base-7);
+    --color-bg-nav: color-mix(in oklch, var(--color-bg) 75%, var(--color-bg-high) 25%);
+    --color-border: var(--color-base-5);
+
     --corner: 16px;
 
-    color: var(--white);
+    color: var(--color-text);
 }
 
 nodecg-graphic {
@@ -28,9 +52,35 @@ nodecg-graphic {
 .container {
     border-radius: var(--corner);
     overflow: hidden;
-    background: var(--container-blue);
+    background: var(--color-bg-high);
 }
 
-.container.pink {
-    background: var(--container-pink);
+.container.brighter {
+    background: var(--color-bg-higher);
+}
+
+.site-logo {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: 2.5em;
+    height: 2.25em;
+    background-color: var(--color-text-accent);
+    border-radius: 0.5em;
+    font-weight: 600;
+    color: var(--color-text-inverse);
+    line-height: 1;
+}
+
+.site-logo > .site-logo-s {
+    font-size: 0.875em;
+    position: relative;
+    top: -0.25em;
+}
+
+.site-logo > .site-logo-ink {
+    font-size: 0.75em;
+    position: relative;
+    bottom: -0.25em;
 }

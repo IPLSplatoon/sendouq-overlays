@@ -4,7 +4,7 @@ bracket-scene > div {
 }
 
 .elimination-renderer .round-label {
-    background-color: #352B62;
+    background-color: var(--color-bg-higher);
     border-radius: 10px;
     padding: 4px 0;
     width: 100%;
@@ -12,7 +12,7 @@ bracket-scene > div {
 }
 
 .elimination-renderer .match-cell {
-    background-color: #221B48;
+    background-color: var(--color-bg-high);
     border-radius: 10px;
     grid-template-rows: 1fr 2px 1fr;
 }
@@ -22,7 +22,9 @@ bracket-scene > div {
 }
 
 .elimination-renderer .match-cell__third-place-match-label {
-    background-color: #352B62 !important;
+    background-color: var(--color-bg-higher) !important;
+    color: var(--color-text-accent);
+    padding-left: 6px;
 }
 
 .elimination-renderer .match-cell .separator {
@@ -30,28 +32,32 @@ bracket-scene > div {
     height: 2px;
     width: 95%;
     margin-left: 2.5%;
-    background-color: rgb(169 138 255 / 10%);
+    background-color: var(--color-bg-higher);
 }
 
 .elimination-renderer .match-cell__team-name {
-    color: rgb(215 214 255 / 80%);
     margin-left: 8px;
     font-size: 1.2em;
+    transition: color 350ms linear;
 }
 
 .elimination-renderer .match-cell__score {
-    color: rgb(215 214 255 / 80%);
     font-size: 1.35em;
+    transition: color 350ms linear;
 }
 
 .elimination-renderer .match-cell-wrapper.top-team-winner .match-cell__top-team-name,
-.elimination-renderer .match-cell-wrapper.top-team-winner .match-cell__top-score {
-    color: rgb(225, 222, 222);
-}
-
+.elimination-renderer .match-cell-wrapper.top-team-winner .match-cell__top-score,
 .elimination-renderer .match-cell-wrapper.bottom-team-winner .match-cell__bottom-team-name,
 .elimination-renderer .match-cell-wrapper.bottom-team-winner .match-cell__bottom-score {
-    color: rgb(225, 222, 222);
+    color: var(--color-text-accent);
+}
+
+.elimination-renderer .match-cell-wrapper.top-team-winner .match-cell__bottom-team-name,
+.elimination-renderer .match-cell-wrapper.top-team-winner .match-cell__bottom-score,
+.elimination-renderer .match-cell-wrapper.bottom-team-winner .match-cell__top-team-name,
+.elimination-renderer .match-cell-wrapper.bottom-team-winner .match-cell__top-score {
+    color: var(--color-text-high);
 }
 
 .elimination-renderer .bracket-link {
@@ -60,7 +66,21 @@ bracket-scene > div {
 }
 
 .round-robin-renderer .round-robin-grid-item.type-match {
-    background-color: #a98aff30;
+    background-color: var(--color-bg-high);
+}
+
+.round-robin-renderer .round-robin-grid-item.type-match .score-wrapper {
+    transition: color 350ms linear;
+}
+
+.round-robin-renderer .round-robin-grid-item.type-match.left-team-winner .top-score-wrapper,
+.round-robin-renderer .round-robin-grid-item.type-match.top-team-winner .left-score-wrapper {
+    color: var(--color-text-high);
+}
+
+.round-robin-renderer .round-robin-grid-item.type-match.left-team-winner .left-score-wrapper,
+.round-robin-renderer .round-robin-grid-item.type-match.top-team-winner .top-score-wrapper {
+    color: var(--color-text-accent);
 }
 
 .round-robin-renderer .round-robin-grid-item.type-blank-no-match {
