@@ -7,7 +7,7 @@ gsap.registerPlugin(TextPlugin);
 
 import blank from '../assets/blank.png';
 import { getModeIcon } from "../helpers/modeIcon";
-import { limitString } from "../helpers/string";
+import { formatMatchType, limitString } from '../helpers/string';
 
 const visibleTL = gsap.timeline();
 
@@ -96,16 +96,21 @@ function setNextStages(stages: NextRound["games"], wrapper: HTMLElement) {
 }
 
 function getStageElem(stage: string, mode: string): string {
-    let modeAsset = getModeIcon(mode);
-
     let stageImage = assetPaths.value.stageImages[stage];
-    if (!stageImage) stageImage = blank;
+    let modeImage = getModeIcon(nodecg.bundleConfig.showModes ? mode : '');
+    if (!stageImage) {
+        stageImage = blank;
+
+        if (!nodecg.bundleConfig.showModes) {
+            modeImage = getModeIcon('Unknown Mode');
+        }
+    }
 
     return `
     <div class="stage" style="
-        background: var(--color-bg-higher) url(${stageImage});
+        background-image: ${nodecg.bundleConfig.showModes ? 'linear-gradient(0deg, color-mix(in oklch, var(--color-bg-higher), transparent 30%)),' : ''} url(${stageImage});
     ">
-        <img class="mode" src="${modeAsset}">
+        <img class="mode" src="${modeImage}">
     </div> 
     `
 }

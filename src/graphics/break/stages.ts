@@ -83,8 +83,6 @@ function setStages(element: HTMLElement, stages: ActiveRound["games"], teamAName
 }
 
 function getStageHTML(stage: string, mode: string, size: number, winner: string | null, getInnerHTML: boolean = false): string {
-    let modeIcon = getModeIcon(mode);
-
     const fontsize = size >= 330 ? 30 : 26;
     let stagePath = assetPaths.value.stageImages[stage]
     if (stagePath === undefined) stagePath = counterStage;
@@ -100,8 +98,8 @@ function getStageHTML(stage: string, mode: string, size: number, winner: string 
 
     return `
     ${getInnerHTML ? "" : `<div class="stage scene-switch ${finishedClass}" style="--width: ${size}px; --background: ${background}">`}
-        <div class="info-wrapper" style="font-size: ${fontsize}px">
-            <img class="icon" src="${modeIcon}">
+        <div class="info-wrapper ${nodecg.bundleConfig.showModes ? '' : 'without-mode'}" style="font-size: ${fontsize}px">
+            ${nodecg.bundleConfig.showModes ? `<img class="icon" src="${getModeIcon(mode)}">` : ''}
             <div class="name">${stage}</div>   
         </div>
         ${winnerHTML}
@@ -143,7 +141,7 @@ function setNextStageTeamsScene(element: HTMLElement, games: ActiveRound["games"
         
             element.innerHTML = `
             <span class='next'>Next:</span>
-            <img src=${modeIcon}>
+            ${nodecg.bundleConfig.showModes ? `<img src=${modeIcon}>` : ''}
             <div>${nextGame.stage}</div>
             `
         }

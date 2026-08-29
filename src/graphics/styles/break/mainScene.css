@@ -88,6 +88,7 @@ main-scene > .stretch-wrapper > .next-wrapper > .match > .stage-wrapper > .stage
     display: flex;
     align-items: center;
     justify-content: center;
+    background-color: var(--color-bg-higher);
     background-size: 130%;
     background-position: 50% 100%;
     flex-shrink: 0;
