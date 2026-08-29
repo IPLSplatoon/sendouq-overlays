@@ -125,40 +125,26 @@ function setNextStageTeamsScene(element: HTMLElement, games: ActiveRound["games"
                 if (game.winner === "alpha") teamAScore++;
                 if (game.winner === "bravo") teamBScore++;
             });
-            let targetScore = Math.ceil(games.length / 2);
 
-            if (match.type === "PLAY_ALL") {
-                if (nextGame === undefined) {
-                    element.innerHTML = "<div>Match Complete</div>";
-                    return;
-                }
-            } else {
-                if (teamAScore === targetScore || teamBScore === targetScore) {
-                    element.innerHTML = "<div>Match Complete</div>";
-                    return;
-                }
-                if (nextGame === undefined) {
-                    element.innerHTML = "<div>Match Complete</div>";
-                    return;
-                }
+            if (match.isCompleted || nextGame == null) {
+                element.innerHTML = "<div>Match Complete</div>";
+                return;
             }
 
             let modeIcon = getModeIcon(nextGame.mode);
-            if (nextGame.stage === "Unknown Stage"){
+            if (nextGame.stage === "Unknown Stage") {
                 modeIcon = blank;
             }
         
-            let stageName = nextGame.stage;
-            let modeHTML = `<img src=${modeIcon}>`;
-            if (nextGame.stage === "Unknown Stage"){
-                stageName = "";
-                modeHTML = "";
+            if (nextGame.stage === "Unknown Stage") {
+                element.innerHTML = '';
+                return;
             }
         
             element.innerHTML = `
             <span class='next'>Next:</span>
-            ${modeHTML}
-            <div>${stageName}</div>
+            <img src=${modeIcon}>
+            <div>${nextGame.stage}</div>
             `
         }
     })
