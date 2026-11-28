@@ -21,6 +21,8 @@ export function initStages(){
                 setStages(e.stagesWrapper, newVal.games, newVal.teamA.name, newVal.teamB.name);
                 setNextStageTeamsScene(e.nextStage, newVal.games, newVal.match);
                 return;
+            } else if (newVal.match.id !== oldVal.match.id) {
+                setNextStageTeamsScene(e.nextStage, newVal.games, newVal.match);
             }
 
             let numChanged = 0;
